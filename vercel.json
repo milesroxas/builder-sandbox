@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "pnpm run ci",
+  "installCommand": "pnpm install",
+  "crons": [
+    {
+      "path": "/api/payload-jobs/run",
+      "schedule": "0 0 * * *"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Local Postgres for development. App runs on the host: pnpm dev
+# Connection: postgresql://postgres@127.0.0.1:54320/payload (see .env.example)
+# Bump POSTGRES_DOCKER_IMAGE in scripts/dev-tui/constants.ts together with `image:` below.
+# Major/minor jumps usually need a fresh volume: docker compose down -v && pnpm db:up
+
+services:
+  postgres:
+    image: postgres:18.3-alpine
+    restart: unless-stopped
+    ports:
+      - '54320:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: payload
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
