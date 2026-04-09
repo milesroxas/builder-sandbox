@@ -13,8 +13,8 @@ export const PROJECT_ROOT = path.resolve(__dirname, '../..')
  */
 export const POSTGRES_DOCKER_IMAGE = 'postgres:18.3-alpine'
 
-export const LOCAL_POSTGRES_BASE = 'postgresql://postgres@127.0.0.1:54320/postgres'
-export const LOCAL_POSTGRES_DB = 'postgresql://postgres@127.0.0.1:54320/payload'
+export const LOCAL_POSTGRES_BASE = 'postgresql://postgres@127.0.0.1:54329/postgres'
+export const LOCAL_POSTGRES_DB = 'postgresql://postgres@127.0.0.1:54329/payload'
 
 /** Env file the sync flow reads by default (must contain POSTGRES_URL). */
 export const DEFAULT_SYNC_ENV_FILE = '.env.local'

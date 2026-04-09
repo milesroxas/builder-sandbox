@@ -82,7 +82,7 @@ Edit `.env` and set at least:
 | Variable | Purpose |
 |----------|---------|
 | `PAYLOAD_SECRET` | Required. Long random string for JWT signing. |
-| `POSTGRES_URL` | Database connection string. The default in `.env.example` matches local Docker (`pnpm db:up`, port 54320, database `payload`). |
+| `POSTGRES_URL` | Database connection string. The default in `.env.example` matches local Docker (`pnpm db:up`, host port 54329, database `payload`). |
 | `NEXT_PUBLIC_SERVER_URL` | Public site URL, e.g. `http://localhost:3001` (no trailing slash). |
 | `CRON_SECRET` | Used for scheduled jobs / cron auth; set any strong value locally. |
 | `PREVIEW_SECRET` | Used for draft/live preview URLs. |
@@ -102,7 +102,7 @@ You can add overrides in **`.env.local`** (gitignored) instead of committing sec
 pnpm db:up
 ```
 
-This runs `docker compose up postgres -d` using `docker-compose.yml`: Postgres **18** on host port **54320**, database name **`payload`**, trust auth for local dev. Wait until the container is healthy, then start the app.
+This runs `docker compose up postgres -d` using `docker-compose.yml`: Postgres **18** on host port **54329**, database name **`payload`**, trust auth for local dev. Wait until the container is healthy, then start the app.
 
 Stop the database:
 
@@ -135,7 +135,7 @@ Run **`pnpm dev:tui`** for an interactive menu (requires **Node 20+** and a real
 1. **Install and env:** `pnpm install`, copy `.env.example` → `.env`, fill `PAYLOAD_SECRET`, `POSTGRES_URL` (local Docker URL from `.env.example` is fine), `NEXT_PUBLIC_SERVER_URL`, etc.
 2. **Start Postgres:** `pnpm db:up` (or **Database → Docker: start Postgres** in the TUI) and wait until the container is healthy.
 3. **Optional — copy production env for sync/remote workflows:** Install the [Vercel CLI](https://vercel.com/docs/cli), run `vercel link` in the repo if needed, then in the TUI choose **Database → Pull Vercel production env**. That creates `.env.production.local` without overwriting `.env` / `.env.local`.
-4. **Default:** keep **`POSTGRES_URL` in `.env` or `.env.local` pointing at local Docker** (`postgresql://postgres@127.0.0.1:54320/payload`). The TUI footer shows whether the app is using local or remote DB.
+4. **Default:** keep **`POSTGRES_URL` in `.env` or `.env.local` pointing at local Docker** (`postgresql://postgres@127.0.0.1:54329/payload`). The TUI footer shows whether the app is using local or remote DB.
 5. **Import production data into local Docker:** **Database → Import production data → local Docker**. For the “where to read production `POSTGRES_URL`” prompt, pressing Enter walks **`.env.production.local` → `.env.local` → `.env`** until it finds `POSTGRES_URL`. You can also paste the URL. This **only** runs `pg_dump` / restore into your local DB; it does not switch the app to production unless you separately use **Point app at remote DB**.
 6. **Restart** `pnpm dev` after changing `POSTGRES_URL` on disk (Next loads env at startup).
 
@@ -145,7 +145,7 @@ Run **`pnpm dev:tui`** for an interactive menu (requires **Node 20+** and a real
 |---------|----------------|
 | “No POSTGRES_URL” / import can’t find a file | Ensure at least one of `.env`, `.env.local`, or `.env.production.local` exists and contains `POSTGRES_URL`, or run **Pull Vercel production env** first. |
 | “Vercel CLI not found” | Install globally: `npm i -g vercel` (or use your preferred install method). |
-| Import fails on Docker | `pnpm db:up`, Docker running, port **54320** free. |
+| Import fails on Docker | `pnpm db:up`, Docker running, host port **54329** free. |
 | App still uses wrong DB after TUI | Restart the dev server; confirm `.env.local` vs `.env` (`.env.local` wins). |
 
 ### Scripts

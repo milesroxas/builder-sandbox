@@ -12,6 +12,13 @@ import { getServerSideURL } from './src/utilities/getURL'
 const deployUrl = getServerSideURL()
 
 const nextConfig: NextConfig = {
+  transpilePackages: [
+    '@repo/builder-ui',
+    '@repo/component-registry',
+    '@repo/composition-domain',
+    '@repo/design-system',
+    '@repo/renderer',
+  ],
   experimental: {
     viewTransition: true,
   },

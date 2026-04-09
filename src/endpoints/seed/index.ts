@@ -45,12 +45,12 @@ export const seed = async ({
 
   // clear the database
   await Promise.all(
-    globals.map((global) =>
+    globals.map((globalSlug) =>
       payload.updateGlobal({
-        slug: global,
+        slug: globalSlug,
         data: {
           navItems: [],
-        },
+        } as Record<string, unknown>,
         depth: 0,
         context: {
           disableRevalidate: true,
@@ -105,6 +105,7 @@ export const seed = async ({
         name: 'Demo Author',
         email: 'demo-author@example.com',
         password: 'password',
+        role: 'developer',
       },
     }),
     payload.create({

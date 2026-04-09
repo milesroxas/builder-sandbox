@@ -21,6 +21,18 @@ export const Users: CollectionConfig = {
       name: 'name',
       type: 'text',
     },
+    {
+      name: 'role',
+      type: 'select',
+      required: true,
+      defaultValue: 'developer',
+      options: [
+        { label: 'Content', value: 'content' },
+        { label: 'Designer', value: 'designer' },
+        { label: 'Developer', value: 'developer' },
+        { label: 'Admin', value: 'admin' },
+      ],
+    },
   ],
   timestamps: true,
 }

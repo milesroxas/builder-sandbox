@@ -52,6 +52,19 @@ const BeforeDashboard: React.FC = () => {
         <li>
           Commit and push your changes to the repository to trigger a redeployment of your project.
         </li>
+        <li>
+          {'Open the '}
+          <a href="/admin/visual-builder">visual builder</a>
+          {' (or edit a '}
+          <a href="/admin/collections/pages">page</a>
+          {' and use the '}
+          <strong>Visual builder</strong>
+          {' button). In the builder, press '}
+          <strong>⌘K</strong>
+          {' / '}
+          <strong>Ctrl+K</strong>
+          {' to jump to a page.'}
+        </li>
       </ul>
       {'Pro Tip: This block is a '}
       <a

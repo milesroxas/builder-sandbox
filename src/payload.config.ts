@@ -5,12 +5,16 @@ import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { buildConfig, type PayloadRequest } from 'payload'
 import sharp from 'sharp'
 import { defaultLexical } from '@/fields/defaultLexical'
+import { BuilderAssets } from './collections/BuilderAssets'
+import { BuilderTemplates } from './collections/BuilderTemplates'
 import { Categories } from './collections/Categories'
+import { DomainEvents } from './collections/DomainEvents'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
+import { DesignTokens } from './globals/DesignTokens'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { getServerSideURL } from './utilities/getURL'
@@ -21,6 +25,13 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     components: {
+      views: {
+        visualBuilder: {
+          Component: '@/features/builder/admin/VisualBuilderView#VisualBuilderView',
+          path: '/visual-builder',
+          exact: true,
+        },
+      },
       // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.
       beforeLogin: ['@/components/BeforeLogin'],
@@ -62,7 +73,16 @@ export default buildConfig({
       connectionString: process.env.POSTGRES_URL || '',
     },
   }),
-  collections: [Pages, Posts, Media, Categories, Users],
+  collections: [
+    Pages,
+    Posts,
+    Media,
+    Categories,
+    Users,
+    BuilderAssets,
+    BuilderTemplates,
+    DomainEvents,
+  ],
   cors: [getServerSideURL()].filter(Boolean),
   plugins: [
     ...plugins,
@@ -73,7 +93,7 @@ export default buildConfig({
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),
   ],
-  globals: [Header, Footer],
+  globals: [Header, Footer, DesignTokens],
   secret: process.env.PAYLOAD_SECRET,
   sharp,
   typescript: {

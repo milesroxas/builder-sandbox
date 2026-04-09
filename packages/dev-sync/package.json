@@ -1,0 +1,22 @@
+{
+  "name": "@repo/dev-sync",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "builder": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run --config vitest.config.mts"
+  },
+  "dependencies": {
+    "@repo/composition-domain": "workspace:*",
+    "commander": "^13.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3",
+    "vitest": "4.0.18"
+  }
+}

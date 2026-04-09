@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true
+  },
+  "include": [
+    "src/cli.ts",
+    "src/sync.ts",
+    "src/fetch-assets.ts",
+    "src/fetch-templates.ts",
+    "src/write-output.ts",
+    "src/generate-types.ts",
+    "src/errors.ts"
+  ]
+}

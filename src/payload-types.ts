@@ -72,6 +72,9 @@ export interface Config {
     media: Media;
     categories: Category;
     users: User;
+    'builder-assets': BuilderAsset;
+    'builder-templates': BuilderTemplate;
+    'domain-events': DomainEvent;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -94,6 +97,9 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'builder-assets': BuilderAssetsSelect<false> | BuilderAssetsSelect<true>;
+    'builder-templates': BuilderTemplatesSelect<false> | BuilderTemplatesSelect<true>;
+    'domain-events': DomainEventsSelect<false> | DomainEventsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -112,10 +118,12 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
+    'design-tokens': DesignToken;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'design-tokens': DesignTokensSelect<false> | DesignTokensSelect<true>;
   };
   locale: null;
   widgets: {
@@ -211,6 +219,18 @@ export interface Page {
     description?: string | null;
   };
   publishedAt?: string | null;
+  /**
+   * Visual builder AST — open /builder?pageId=… to edit
+   */
+  builderComposition?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -420,6 +440,7 @@ export interface Category {
 export interface User {
   id: number;
   name?: string | null;
+  role: 'content' | 'designer' | 'developer' | 'admin';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -783,6 +804,76 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "builder-assets".
+ */
+export interface BuilderAsset {
+  id: number;
+  name: string;
+  slug: string;
+  category?: string | null;
+  ast:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  exposedBindings?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "builder-templates".
+ */
+export interface BuilderTemplate {
+  id: number;
+  name: string;
+  slug: string;
+  type: 'page' | 'section';
+  ast:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "domain-events".
+ */
+export interface DomainEvent {
+  id: number;
+  eventType: string;
+  eventData:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -992,6 +1083,18 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'builder-assets';
+        value: number | BuilderAsset;
+      } | null)
+    | ({
+        relationTo: 'builder-templates';
+        value: number | BuilderTemplate;
+      } | null)
+    | ({
+        relationTo: 'domain-events';
+        value: number | DomainEvent;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: number | Redirect;
       } | null)
@@ -1098,6 +1201,7 @@ export interface PagesSelect<T extends boolean = true> {
         description?: T;
       };
   publishedAt?: T;
+  builderComposition?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
@@ -1339,6 +1443,7 @@ export interface CategoriesSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -1355,6 +1460,41 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "builder-assets_select".
+ */
+export interface BuilderAssetsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  category?: T;
+  ast?: T;
+  exposedBindings?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "builder-templates_select".
+ */
+export interface BuilderTemplatesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  type?: T;
+  ast?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "domain-events_select".
+ */
+export interface DomainEventsSelect<T extends boolean = true> {
+  eventType?: T;
+  eventData?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1691,6 +1831,54 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "design-tokens".
+ */
+export interface DesignToken {
+  id: number;
+  colors?:
+    | {
+        key: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  spacing?:
+    | {
+        key: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  radius?:
+    | {
+        key: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  shadows?:
+    | {
+        key: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  typography?:
+    | {
+        key: string;
+        fontFamily: string;
+        fontSize: string;
+        lineHeight: string;
+        fontWeight: string;
+        tracking?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -1729,6 +1917,54 @@ export interface FooterSelect<T extends boolean = true> {
               url?: T;
               label?: T;
             };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "design-tokens_select".
+ */
+export interface DesignTokensSelect<T extends boolean = true> {
+  colors?:
+    | T
+    | {
+        key?: T;
+        value?: T;
+        id?: T;
+      };
+  spacing?:
+    | T
+    | {
+        key?: T;
+        value?: T;
+        id?: T;
+      };
+  radius?:
+    | T
+    | {
+        key?: T;
+        value?: T;
+        id?: T;
+      };
+  shadows?:
+    | T
+    | {
+        key?: T;
+        value?: T;
+        id?: T;
+      };
+  typography?:
+    | T
+    | {
+        key?: T;
+        fontFamily?: T;
+        fontSize?: T;
+        lineHeight?: T;
+        fontWeight?: T;
+        tracking?: T;
         id?: T;
       };
   updatedAt?: T;

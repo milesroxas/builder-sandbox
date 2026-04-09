@@ -26,7 +26,8 @@
       "!**/tsconfig.json",
       "!**/test-results",
       "!**/playwright-report",
-      "!**/blob-report"
+      "!**/blob-report",
+      "!**/admin/importMap.js"
     ]
   },
   "formatter": {

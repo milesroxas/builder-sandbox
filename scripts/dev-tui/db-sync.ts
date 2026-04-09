@@ -17,7 +17,7 @@ import {
 export type SyncResult = { ok: true; messages: string[] } | { ok: false; messages: string[] }
 
 /**
- * Dump production, replace local `payload` database (Docker on 54320).
+ * Dump production, replace local `payload` database (Docker on 54329).
  * Uses Docker for pg_dump/psql so client versions match servers (avoids Homebrew pg_dump mismatch).
  */
 export async function syncProductionToLocal(productionUrl: string): Promise<SyncResult> {

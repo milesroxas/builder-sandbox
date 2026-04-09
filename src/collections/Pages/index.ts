@@ -7,6 +7,7 @@ import {
 } from '@payloadcms/plugin-seo/fields'
 import type { CollectionConfig } from 'payload'
 import { slugField } from 'payload'
+import { can } from '@/features/auth/roles'
 import { hero } from '@/heros/config'
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
@@ -35,6 +36,11 @@ export const Pages: CollectionConfig<'pages'> = {
     slug: true,
   },
   admin: {
+    components: {
+      edit: {
+        beforeDocumentControls: ['@/features/builder/admin/OpenBuilderButton#OpenBuilderButton'],
+      },
+    },
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>
@@ -113,6 +119,17 @@ export const Pages: CollectionConfig<'pages'> = {
       type: 'date',
       admin: {
         position: 'sidebar',
+      },
+    },
+    {
+      name: 'builderComposition',
+      type: 'json',
+      admin: {
+        hidden: true,
+        description: 'Visual builder AST — open /builder?pageId=… to edit',
+      },
+      access: {
+        update: ({ req }) => can.editContentFields(req.user?.role as string | undefined),
       },
     },
     slugField(),

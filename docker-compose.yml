@@ -1,14 +1,16 @@
-# Local Postgres for development. App runs on the host: pnpm dev
-# Connection: postgresql://postgres@127.0.0.1:54320/payload (see .env.example)
+# Local Postgres for this repo only — isolated Compose project + named volume.
+# Host port 54329 avoids clashing with other stacks on 54320.
+# Fresh DB: docker compose down -v && pnpm db:up
 # Bump POSTGRES_DOCKER_IMAGE in scripts/dev-tui/constants.ts together with `image:` below.
-# Major/minor jumps usually need a fresh volume: docker compose down -v && pnpm db:up
+
+name: builder-sandbox
 
 services:
   postgres:
     image: postgres:18.3-alpine
     restart: unless-stopped
     ports:
-      - '54320:5432'
+      - '54329:5432'
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: payload
